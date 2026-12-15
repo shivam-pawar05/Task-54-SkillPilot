@@ -1,0 +1,8 @@
+Example Linux cron entries (adjust ORACLE_HOME, ORACLE_SID, paths, and user):
+# Sunday at 01:00 - level 0 full
+0 1 * * 0 /path/to/run_rman.sh /path/to/backup_full.rman
+# Monday-Saturday at 01:00 - level 1 incremental
+0 1 * * 1-6 /path/to/run_rman.sh /path/to/backup_incremental.rman
+
+A wrapper should set the Oracle environment, invoke rman target / cmdfile=..., log output,
+check the exit status, and alert an operator on failure. Protect logs and backup files.

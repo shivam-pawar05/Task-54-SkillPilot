@@ -1,0 +1,16 @@
+-- RMAN level 1 incremental backup template.
+-- A cumulative level 1 backs up all changed blocks since the most recent level 0.
+-- Use DIFFERENTIAL instead if your recovery design requires daily changes only
+-- since the most recent level 0 or level 1 backup.
+
+RUN {
+  ALLOCATE CHANNEL c1 DEVICE TYPE DISK
+    FORMAT '/u01/backup/%d_L1_%T_%U.bkp';
+  BACKUP INCREMENTAL LEVEL 1 CUMULATIVE DATABASE
+    PLUS ARCHIVELOG;
+  BACKUP CURRENT CONTROLFILE;
+  RELEASE CHANNEL c1;
+}
+
+CROSSCHECK BACKUP;
+DELETE NOPROMPT EXPIRED BACKUP;

@@ -1,0 +1,19 @@
+-- RMAN level 0 full backup template.
+-- Run as an appropriately privileged RMAN user in a controlled lab.
+-- Replace the channel path and retention settings for your environment.
+
+CONFIGURE RETENTION POLICY TO RECOVERY WINDOW OF 14 DAYS;
+CONFIGURE CONTROLFILE AUTOBACKUP ON;
+CONFIGURE BACKUP OPTIMIZATION ON;
+
+RUN {
+  ALLOCATE CHANNEL c1 DEVICE TYPE DISK
+    FORMAT '/u01/backup/%d_L0_%T_%U.bkp';
+  BACKUP INCREMENTAL LEVEL 0 DATABASE
+    PLUS ARCHIVELOG;
+  BACKUP CURRENT CONTROLFILE;
+  RELEASE CHANNEL c1;
+}
+
+CROSSCHECK BACKUP;
+DELETE NOPROMPT EXPIRED BACKUP;
